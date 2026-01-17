@@ -11,6 +11,7 @@ Totalmente funcional via Docker, eliminando a necessidade de instalar dependênc
 - **Criar Apps**: Cria atalhos para comandos ou binários (ex: `code`, `pkill`, scripts python).
 - **Criar Links**: Cria atalhos para páginas Web (ex: Google, YouTube) que abrem no navegador padrão.
 - **Editar**: Interface completa para alterar nome, comando e ícone de atalhos existentes.
+- **Duplicar**: Cria uma cópia do atalho com sufixo numérico automático (`Nome (2)`, `Nome (3)`, etc.).
 - **Remover**: Deletar um ou múltiplos atalhos selecionados.
 - **Testar**: Botão para executar o comando ou abrir a URL diretamente da interface para validação.
 
@@ -59,8 +60,17 @@ Isso fará automaticamente:
 
 ### 2. Comandos do Makefile
 - `make docker-run`: Constrói e executa no Docker.
+- `make build-linux`: Gera um executável standalone (`dist/ShortcutCreator`) sem dependências.
 - `make run`: Executa localmente (exige `python3-tk` e `pip install Pillow` no host).
 - `make clean`: Limpa arquivos temporários.
+
+### 3. Executável Nativo
+Após rodar `make build-linux`, você terá um binário em `dist/ShortcutCreator`.
+Para executar:
+```bash
+./dist/ShortcutCreator
+```
+> **Nota:** Clique duplo no Nautilus pode não funcionar por segurança do GNOME. Use o terminal ou crie um atalho `.desktop` para ele.
 
 ## 🛠 Desenvolvimento e Estrutura
 

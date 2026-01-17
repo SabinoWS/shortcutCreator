@@ -66,6 +66,16 @@
 
 ---
 
+### UC7: Duplicar Shortcut
+**Status:** ✅ Completo
+**Interface:** Botão "Duplicar".
+**Funcionalidade:**
+- Cria uma cópia exata do atalho selecionado.
+- Renomeia automaticamente para `Nome (2)`, `Nome (3)`, etc.
+- Se duplicar `Nome (2)`, detecta e cria `Nome (3)` (não `Nome (2) (2)`).
+
+---
+
 ## DETALHES TÉCNICOS IMPLEMENTADOS
 
 ### 1. Compatibilidade GNOME (O Grande Desafio)

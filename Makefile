@@ -49,6 +49,23 @@ docker-run: docker-build ## Executa a aplicação via Docker (com GUI)
 		-v /usr/share/icons:/usr/share/icons:ro \
 		$(DOCKER_IMAGE)
 
+build-linux: ## Cria um executável Linux (AppImage/Binary) usando Docker
+	@echo "$(GREEN)Criando ambiente de build...$(NC)"
+	@# Usamos a mesma imagem base ou uma python pura, mas precisamos instalar binutils e pyinstaller
+	docker run --rm -v $$(pwd):/app -w /app python:3.11-slim /bin/bash -c "\
+		apt-get update && \
+		apt-get install -y python3-tk binutils && \
+		pip install pyinstaller Pillow && \
+		pyinstaller --onefile --name ShortcutCreator \
+		--hidden-import=PIL \
+		--hidden-import=PIL.ImageTk \
+		--hidden-import=PIL._tkinter_finder \
+		--hidden-import=tkinter \
+		main.py && \
+		chown -R $$(id -u):$$(id -g) dist/ build/ ShortcutCreator.spec \
+	"
+	@echo "$(GREEN)✓ Executável gerado na pasta dist/$(NC)"
+
 # --- Comandos Utilitários Local ---
 
 install: ## Verifica status das dependências (não falha se faltar algo)

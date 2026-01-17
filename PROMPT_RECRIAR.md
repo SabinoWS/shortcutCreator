@@ -57,6 +57,7 @@ A aplicação deve possuir uma Janela Principal com:
 - **Ações**:
     - **Adicionar**: Abre modal de criação.
     - **Editar**: Abre modal de edição (Atalho: Duplo Clique).
+    - **Duplicar**: Cria cópia do atalho com sufixo numérico (`Nome (2)`, `Nome (3)`). Deve detectar sufixos existentes para não criar `Nome (2) (2)`.
     - **Remover**: Apaga arquivo (Atalho: Tecla Delete). Suporte a múltipla seleção.
     - **Testar**: Executa o comando/URL imediatamente para validação.
     - **Atualizar**: Relê o diretório.

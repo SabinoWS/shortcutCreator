@@ -119,6 +119,14 @@ class MainWindow:
         )
         edit_btn.pack(side=tk.LEFT, padx=5)
 
+        # Botão Duplicar
+        duplicate_btn = ttk.Button(
+            button_frame,
+            text="Duplicar",
+            command=self._on_duplicate_click
+        )
+        duplicate_btn.pack(side=tk.LEFT, padx=5)
+
         # Botão Testar
         test_btn = ttk.Button(
             button_frame,
@@ -288,6 +296,42 @@ class MainWindow:
             return
             
         ShortcutForm(self.root, self._on_shortcut_saved, shortcut)
+
+    def _on_duplicate_click(self):
+        """Duplica o shortcut selecionado com sufixo numérico"""
+        shortcut = self._get_selected_shortcut()
+        if not shortcut:
+            messagebox.showwarning("Aviso", "Selecione um shortcut para duplicar.")
+            return
+            
+        # Determinar base do nome (remove sufixos existentes tipo " (2)")
+        import re
+        base_name = re.sub(r'\s*\(\d+\)$', '', shortcut.name)
+        
+        # Encontrar próximo número disponível
+        existing_names = set(s.name.lower() for s in self.shortcuts)
+        counter = 2
+        new_name = f"{base_name} ({counter})"
+        
+        while new_name.lower() in existing_names:
+            counter += 1
+            new_name = f"{base_name} ({counter})"
+            
+        # Criar clone
+        new_shortcut = Shortcut(
+            name=new_name,
+            type=shortcut.type,
+            exec_command=shortcut.exec_command,
+            url=shortcut.url,
+            icon=shortcut.icon
+        )
+        
+        try:
+            self.desktop_manager.create_shortcut(new_shortcut)
+            messagebox.showinfo("Sucesso", f"Atalho duplicado como '{new_name}'!")
+            self._load_shortcuts()
+        except Exception as e:
+            messagebox.showerror("Erro de Duplicação", f"Falha ao duplicar:\n{e}")
 
     def _on_test_click(self):
         """Testa o shortcut selecionado (executa comando ou abre URL)"""
