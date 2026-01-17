@@ -1,0 +1,9 @@
+# Shortcut Creator - Requirements
+# Python 3.8+
+
+# Este projeto usa apenas bibliotecas padrão do Python:
+# - tkinter (GUI)
+# - configparser (leitura de arquivos .desktop)
+# - pathlib, os (manipulação de arquivos)
+
+# Nenhuma dependência externa necessária!
